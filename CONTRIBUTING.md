@@ -29,3 +29,14 @@ The [university site](https://github.com/WVURAIL/rail.wvu.github.io) pins a
 reviewed LightWork commit in its build workflow. It uses the build before the
 last command and copies current downloads and any older names cited by the
 site or its PDFs. Update that pin separately after checking the standalone site.
+
+## Dependency updates
+
+[Automatic merging](.github/workflows/dependabot-merge.yml) covers signed
+Dependabot minor and patch updates after **Validate memos** passes on the
+current main branch and PR revision. Deployment is skipped on pull requests.
+A successful automatic merge starts a fresh standalone Pages build on main.
+
+Add the label **hold**, **do not merge** or **no-automerge** before the build
+finishes to keep a PR open. Review major and ambiguous updates manually.
+If main changes during a build, refresh the PR and test it against the new base.
