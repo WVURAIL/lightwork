@@ -13,10 +13,13 @@ class Links(HTMLParser):
     def __init__(self):
         super().__init__()
         self.links = []
+        self.ids = []
         self.memo_rows = 0
 
     def handle_starttag(self, tag, attributes):
         attrs = dict(attributes)
+        if "id" in attrs:
+            self.ids.append(attrs["id"])
         classes = attrs.get("class", "").split()
         if tag == "li" and "memo" in classes and "memo--gap" not in classes:
             self.memo_rows += 1
@@ -25,11 +28,25 @@ class Links(HTMLParser):
                 self.links.append(attrs[key])
 
 
+def check_navigation(parsed):
+    bookmarks = {"lightwork-memo-series", "lightwork-videos-series",
+                 "elevation-axis-template--", "elevation-mount-template--"}
+    bookmarks.update(unquote(link[1:]) for link in parsed.links if link.startswith("#"))
+    for bookmark in bookmarks:
+        if parsed.ids.count(bookmark) != 1:
+            raise ValueError(f"Missing or duplicate bookmark: #{bookmark}")
+    dspira = "https://rail.wvu.edu/dspira/"
+    if not {dspira, dspira + "start/"}.issubset(parsed.links) or any(
+            link.startswith("/dspira/") for link in parsed.links):
+        raise ValueError("Use the university DSPIRA links on both hosts")
+
+
 def check(site, baseurl):
     memos = load_memos()
     validate(memos)
     parsed = Links()
     parsed.feed((site / "index.html").read_text(encoding="utf-8"))
+    check_navigation(parsed)
     if parsed.memo_rows != len(memos):
         raise ValueError("The rendered memo list is incomplete")
     for link in parsed.links:
