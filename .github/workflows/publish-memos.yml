@@ -3,6 +3,7 @@ name: Publish memos to Pages
   push:
     branches:
     - main
+    - review/**
   pull_request: null
   workflow_dispatch: null
 permissions:
@@ -18,6 +19,8 @@ jobs:
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
+        # Standalone downloads come from an immutable commit in this repository.
+        fetch-depth: 0
         persist-credentials: false
     - name: Check the memo index and download preservation
       run: |
@@ -36,6 +39,8 @@ jobs:
       run: |
         python3 scripts/publish_assets.py --site _site
         python3 scripts/check_site.py --site _site --baseurl '/lightwork'
+    - name: Restore and verify the original files on the standalone site
+      run: python3 scripts/standalone.py --site _site
     - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
       with:
         path: ./_site
