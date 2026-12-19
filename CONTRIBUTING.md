@@ -25,7 +25,7 @@ GitHub Actions publishes the standalone site from main. The last command
 restores the originals listed in [the publication manifest](docs/standalone-files.json)
 from their pinned Git revision. Leave these historical files unchanged.
 
-The [university site](https://github.com/WVURAIL/rail.wvu.github.io) pins a
+The [university site](https://github.com/WVURAIL/lab-website) pins a
 reviewed LightWork commit in its build workflow. It uses the build before the
 last command and copies current downloads and any older names cited by the
 site or its PDFs. Update that pin separately after checking the standalone site.
