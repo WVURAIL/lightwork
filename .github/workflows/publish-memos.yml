@@ -1,8 +1,10 @@
-name: Publish memos to Pages
+name: Validate memos
+# This branch is built into rail.wvu.edu/lightwork/ by WVURAIL/lab-website, which pins a
+# reviewed commit. GitHub Pages publishes the original site at wvurail.org/lightwork/ from main.
 'on':
   push:
     branches:
-    - main
+    - rail-wvu-edu
     - review/**
   pull_request: null
   workflow_dispatch: null
@@ -19,8 +21,6 @@ jobs:
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        # Standalone downloads come from an immutable commit in this repository.
-        fetch-depth: 0
         persist-credentials: false
     - name: Check the memo index and download preservation
       run: |
@@ -32,29 +32,10 @@ jobs:
         bundler-cache: true
     - name: Build with locked dependencies
       run: |
-        bundle exec jekyll build --trace --baseurl /lightwork --config _config.yml,_config.standalone.yml
+        bundle exec jekyll build --trace --baseurl /lightwork
       env:
         JEKYLL_ENV: production
     - name: Preserve downloads and check the published files
       run: |
         python3 scripts/publish_assets.py --site _site
         python3 scripts/check_site.py --site _site --baseurl '/lightwork'
-    - name: Restore and verify the original files on the standalone site
-      run: python3 scripts/standalone.py --site _site
-    - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
-      with:
-        path: ./_site
-      if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-  deploy:
-    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
-    needs: build
-    runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-    - id: deployment
-      uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
