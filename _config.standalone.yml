@@ -1,0 +1,3 @@
+# Added to _config.yml only for the standalone copy at wvurail.org/lightwork.
+# The rail.wvu.edu build uses _config.yml alone, so it shows no banner.
+moved_banner: true
