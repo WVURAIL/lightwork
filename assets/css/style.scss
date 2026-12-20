@@ -1,21 +1,16 @@
 ---
-# Front matter is required so Jekyll runs this through Sass. The file is plain
-# CSS on purpose -- no partials, no framework -- so what you read here is what
-# the browser gets.
+# Jekyll runs this file through Sass only when it has front matter. The file is
+# plain CSS with no partials or framework.
 ---
 
 /* ==========================================================================
    LightWork Memo Series
 
-   Shares its design language with rail.wvu.edu and rail.wvu.edu/dspira:
-   the same self-hosted typefaces, the same WVU Old Gold accent, dark chrome
-   over a light reading surface. The site used jekyll-theme-minimal before,
-   which made the third of three related sites look like it belonged to
-   somebody else.
+   Uses the same self-hosted typefaces, WVU Old Gold accent and dark header
+   over a light page as rail.wvu.edu and rail.wvu.edu/dspira.
 
-   Memos are read as PDFs, so this page is an index, not a reading surface. It
-   is built to be scanned: a memo number you can find, a title you can read,
-   and a state you can see without opening the file.
+   Memos are PDFs, so this page is an index. Each row shows the memo number,
+   title and status.
    ========================================================================== */
 
 /* 01. Fonts ---------------------------------------------------------------- */
@@ -49,9 +44,8 @@
 
    --text:   #16191f;
    --text-2: #454b57;
-   /* #626a78, not #6b7280. The quiet tier has to clear AA on --paper-2 as
-      well as on white, and #6b7280 comes to 4.43:1 there -- under by seven
-      hundredths. This is 5.0:1 on the tint and 5.5:1 on white. */
+   /* #626a78 meets WCAG AA contrast on --paper-2 (5.0:1) and on white
+      (5.5:1). #6b7280 gives 4.43:1 on --paper-2, below AA. */
    --text-3: #626a78;
 
    --gold:     #eaaa00;
@@ -196,11 +190,9 @@ main { min-height: 60vh; }
 
 /* 07. The memo list --------------------------------------------------------
 
-   One row per memo. The number is the point of a numbered series, so it is set
-   in the monospace face at a fixed width and everything else lines up after
-   it. The series has gaps; the gaps are shown rather than closed, because a
-   reader looking for memo 12 needs to be told it does not exist, not left to
-   wonder whether the page is broken.                                        */
+   One row per memo. The number is set in the monospace face at a fixed width,
+   and the rest of the row lines up after it. Unused numbers get their own row
+   so a reader can see that a memo such as 12 does not exist.                */
 
 .memo-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
 
@@ -257,7 +249,7 @@ main { min-height: 60vh; }
 .tag--announced { border-color: var(--line-2); color: var(--text-3); border-style: dashed; }
 .tag--featured { border-color: var(--gold); color: var(--gold-ink); background: var(--gold-dim); }
 
-/* A gap in the numbering, stated rather than hidden. */
+/* An unused memo number. */
 .memo--gap {
    grid-template-columns: 4.5rem minmax(0, 1fr);
    padding-block: 0.6rem;
@@ -362,7 +354,7 @@ main { min-height: 60vh; }
    a { color: #000; text-decoration: none; }
 }
 
-/* Share the lab colors and keep the guides close to the top. */
+/* Lab header color, compact page head, topic grid and archive summary. */
 .site-header { background: #002855; }
 .page-head { padding: 2rem 0; }
 .page-head h1 { font-size: clamp(2rem, 5vw, 3.5rem); }

@@ -1,4 +1,4 @@
-# The publishing workflow supplies the GitHub Pages base path.
+# The build passes the base path with --baseurl /lightwork.
 title: LightWork Memo Series
 tagline: Citizen science with radio telescopes
 description: >-
