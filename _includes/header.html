@@ -1,4 +1,5 @@
 <a class="skip-link" href="#main">Skip to content</a>
+{% if site.moved_banner %}{% include moved-banner.html %}{% endif -%}
 <header class="site-header">
    <div class="container">
       <a class="brand" href="{{ '/' | relative_url }}">
