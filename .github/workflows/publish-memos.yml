@@ -32,7 +32,7 @@ jobs:
         bundler-cache: true
     - name: Build with locked dependencies
       run: |
-        bundle exec jekyll build --trace --baseurl /lightwork
+        bundle exec jekyll build --trace --baseurl /lightwork --config _config.yml,_config.standalone.yml
       env:
         JEKYLL_ENV: production
     - name: Preserve downloads and check the published files
