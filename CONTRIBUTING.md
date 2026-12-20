@@ -7,7 +7,7 @@ a new filename and keep existing downloads available at their original paths.
 LightWork has two copies, one per branch. Add a new memo to both.
 
 - **`main`** is the original site at [wvurail.org/lightwork](https://wvurail.org/lightwork/).
-  Add the PDF to `memos/` and a numbered line to `README.md`, as before. Use a
+  Add the PDF to `memos/` and a numbered line to `README.md`. Use a
   relative link such as `memos/LightWorkMemo038-r1.pdf`, not one starting with `/`.
 - **`rail-wvu-edu`** (this branch) is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
   Follow the steps below.

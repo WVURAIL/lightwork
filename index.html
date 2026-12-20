@@ -7,16 +7,9 @@ meta_description: >
   LightWork collaboration.
 ---
 {%- comment -%}
-The index renders _data/memos.yml. It used to be README.md rendered through
-jekyll-readme-index, which meant the numbering of a numbered memo series was a
-side effect of how Markdown handles a list: the gaps in the series were written
-as bare `5.` and `7.` lines, Markdown read those as continuation text of the
-memo above, and the browser renumbered what was left 1..32. Every number on the
-page was wrong.
-
-memos/README.md is generated from the same data file by scripts/build_memo_index.py, so
-browsing the repository on github.com still gets a real index and the two
-cannot drift apart.
+The index renders _data/memos.yml, so each memo keeps its own number and the
+gaps in the series stay visible. scripts/build_memo_index.py generates
+memos/README.md from the same file, so the index on github.com matches the site.
 {%- endcomment -%}
 {%- assign memos = site.data.memos | sort: 'number' -%}
 {%- assign last = memos | last -%}
@@ -80,8 +73,8 @@ cannot drift apart.
          {%- assign n = 0 -%}
          {%- for m in memos -%}
          {%- comment -%}
-         Fill the gap between the last memo number and this one. Liquid has no
-         range over variables in Jekyll 3.9, so this walks a counter instead.
+         Fill the gap between the last memo number and this one. Jekyll 3.9 Liquid
+         cannot loop over a range of variables, so a counter walks the gap.
          {%- endcomment -%}
          {%- for i in (1..40) -%}
             {%- if n < m.number -%}

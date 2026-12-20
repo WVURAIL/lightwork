@@ -1,7 +1,7 @@
-This directory holds four font files — three families — redistributed with this
-site. All three are licensed under the SIL Open Font License, Version 1.1,
+This directory holds four font files from three families, redistributed with
+this site. All three are licensed under the SIL Open Font License, Version 1.1,
 which requires that the copyright notice and this licence travel with the font
-files. That is what this file is for.
+files.
 
   instrument-serif-400.woff2
   instrument-serif-400-italic.woff2
@@ -16,13 +16,11 @@ files. That is what this file is for.
       Copyright 2020 The JetBrains Mono Project Authors
       (https://github.com/JetBrains/JetBrainsMono)
 
-These are subsets in woff2 form, served from this repository rather than from
-Google Fonts, so that reading a lesson makes no third-party request. Subsetting
-is a modification the licence permits; none of the reserved font names has been
-changed, and the fonts are not sold.
+The files are woff2 subsets served from this repository instead of Google
+Fonts, so a page makes no third-party request. The licence permits subsetting.
+No reserved font name has been changed, and the fonts are not sold.
 
-The licence text below is the standard one, identical in all three upstream
-projects.
+The licence text below is the standard text used by all three upstream projects.
 
 -----------------------------------------------------------
 SIL OPEN FONT LICENSE Version 1.1 - 26 February 2007
