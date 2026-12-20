@@ -4,13 +4,23 @@ Read [Memo 000](memos/memo-000-r3.pdf) for the scope of the series.
 Keep the assigned memo number, authors and revision history. Give a revised PDF
 a new filename and keep existing downloads available at their original paths.
 
+LightWork has two copies, one per branch. Add a new memo to both.
+
+- **`main`** is the original site at [wvurail.org/lightwork](https://wvurail.org/lightwork/).
+  Add the PDF to `memos/` and a numbered line to `README.md`, as before. Use a
+  relative link such as `memos/LightWorkMemo038-r1.pdf`, not one starting with `/`.
+- **`rail-wvu-edu`** (this branch) is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
+  Follow the steps below.
+
+## Adding a memo to this branch
+
 1. Add the PDF to [memos](memos/) and edit [the catalog](_data/memos.yml).
    Use a nearby entry as a guide. Include a short description of what the reader
    can build, measure or learn.
 2. Run **python3 scripts/build_memo_index.py** and include the generated
    [numbered index](memos/README.md) in the change.
-3. Run the checks below from the repository root. Use a full Git checkout,
-   Python 3, Ruby 3.3 and Bundler with the locked dependencies installed.
+3. Run the checks below from the repository root. Use Python 3, Ruby 3.3 and
+   Bundler with the locked dependencies installed.
 
 ~~~sh
 python3 scripts/build_memo_index.py --check
@@ -18,25 +28,15 @@ python3 -m unittest discover -s tests
 JEKYLL_ENV=production bundle exec jekyll build --baseurl /lightwork
 python3 scripts/publish_assets.py --site _site
 python3 scripts/check_site.py --site _site --baseurl /lightwork
-python3 scripts/standalone.py --site _site
 ~~~
 
-GitHub Actions publishes the standalone site from main. The last command
-restores the originals listed in [the publication manifest](docs/standalone-files.json)
-from their pinned Git revision. Leave these historical files unchanged.
+GitHub Actions runs the same checks on every push to this branch and on every
+pull request.
 
-The [university site](https://github.com/WVURAIL/lab-website) pins a
-reviewed LightWork commit in its build workflow. It uses the build before the
-last command and copies current downloads and any older names cited by the
-site or its PDFs. Update that pin separately after checking the standalone site.
+## Publishing
 
-## Dependency updates
-
-[Automatic merging](.github/workflows/dependabot-merge.yml) covers signed
-Dependabot minor and patch updates after **Validate memos** passes on the
-current main branch and PR revision. Deployment is skipped on pull requests.
-A successful automatic merge starts a fresh standalone Pages build on main.
-
-Add the label **hold**, **do not merge** or **no-automerge** before the build
-finishes to keep a PR open. Review major and ambiguous updates manually.
-If main changes during a build, refresh the PR and test it against the new base.
+The [lab website](https://github.com/WVURAIL/lab-website) pins a reviewed commit
+of this branch in its build workflow and copies the build to rail.wvu.edu/lightwork,
+with current downloads and any older names cited by the site or its PDFs. A new
+memo appears there when that pin moves to a commit that includes it.
+GitHub Pages publishes `main` to wvurail.org/lightwork directly.
