@@ -1,5 +1,5 @@
 name: Validate memos
-# WVURAIL/lab-website builds the tip of this branch into rail.wvu.edu/lightwork/ once a day.
+# WVURAIL/rail.wvu.github.io builds the tip of this branch into rail.wvu.edu/lightwork/ once a day.
 # GitHub Pages publishes the original site at wvurail.org/lightwork/ from main.
 # A push to this branch regenerates memos/README.md from the catalog, so a memo can be
 # added from the GitHub website without running the script locally.

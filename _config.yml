@@ -30,3 +30,6 @@ exclude:
   - Gemfile
   - Gemfile.lock
   - vendor
+
+# A page whose front matter is not valid YAML stops the build (quote any value that holds a colon).
+strict_front_matter: true

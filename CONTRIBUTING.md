@@ -53,7 +53,7 @@ python3 scripts/check_site.py --site _site --baseurl /lightwork
 
 ## Publishing
 
-The [lab website](https://github.com/WVURAIL/lab-website) builds the tip of this
+The [lab website](https://github.com/WVURAIL/rail.wvu.github.io) builds the tip of this
 branch once a day, at 09:17 UTC, and copies it to rail.wvu.edu/lightwork with
 current downloads and any older names cited by the site or its PDFs. A new memo
 appears there within a day. If a check fails, rail.wvu.edu keeps the previous
