@@ -14,29 +14,47 @@ LightWork has two copies, one per branch. Add a new memo to both.
 
 ## Adding a memo to this branch
 
-1. Add the PDF to [memos](memos/) and edit [the catalog](_data/memos.yml).
-   Use a nearby entry as a guide. Include a short description of what the reader
-   can build, measure or learn.
-2. Run **python3 scripts/build_memo_index.py** and include the generated
-   [numbered index](memos/README.md) in the change.
-3. Run the checks below from the repository root. Use Python 3, Ruby 3.3 and
-   Bundler with the locked dependencies installed.
+This can all be done on the GitHub website.
+
+1. Choose the `rail-wvu-edu` branch, open [memos](memos/), and use
+   **Add file > Upload files** to add the PDF. The same file name as on `main`
+   is fine.
+2. Open [the catalog](_data/memos.yml), select the pencil icon, and add an
+   entry at the end. Copy a nearby entry and change its fields:
+
+   ~~~yaml
+   - number: 38
+     topic: "Amplifiers and measurements"
+     title: "Title of the memo"
+     note: "One sentence on what the reader can build, measure or learn."
+     file: "memos/file-name.pdf"
+     status: active
+   ~~~
+
+   The topics are "Build a telescope", "Amplifiers and measurements",
+   "Observe and analyze" and "Experimental projects". Indent the lines under
+   `- number:` by two spaces.
+
+A GitHub Actions run then regenerates the [numbered index](memos/README.md)
+and checks the site. Its result appears next to the commit on GitHub.
+
+## Checking a change locally
+
+Run these from the repository root with Python 3, Ruby 3.3 and Bundler with the
+locked dependencies installed:
 
 ~~~sh
-python3 scripts/build_memo_index.py --check
+python3 scripts/build_memo_index.py
 python3 -m unittest discover -s tests
 JEKYLL_ENV=production bundle exec jekyll build --baseurl /lightwork
 python3 scripts/publish_assets.py --site _site
 python3 scripts/check_site.py --site _site --baseurl /lightwork
 ~~~
 
-GitHub Actions runs the same checks on every push to this branch and on every
-pull request.
-
 ## Publishing
 
-The [lab website](https://github.com/WVURAIL/lab-website) pins a reviewed commit
-of this branch in its build workflow and copies the build to rail.wvu.edu/lightwork,
-with current downloads and any older names cited by the site or its PDFs. A new
-memo appears there when that pin moves to a commit that includes it.
-GitHub Pages publishes `main` to wvurail.org/lightwork directly.
+The [lab website](https://github.com/WVURAIL/lab-website) builds the tip of this
+branch once a day, at 09:17 UTC, and copies it to rail.wvu.edu/lightwork with
+current downloads and any older names cited by the site or its PDFs. A new memo
+appears there within a day. If a check fails, rail.wvu.edu keeps the previous
+version. GitHub Pages publishes `main` to wvurail.org/lightwork directly.
