@@ -1,6 +1,8 @@
 name: Validate memos
-# This branch is built into rail.wvu.edu/lightwork/ by WVURAIL/lab-website, which pins a
-# reviewed commit. GitHub Pages publishes the original site at wvurail.org/lightwork/ from main.
+# WVURAIL/lab-website builds the tip of this branch into rail.wvu.edu/lightwork/ once a day.
+# GitHub Pages publishes the original site at wvurail.org/lightwork/ from main.
+# A push to this branch regenerates memos/README.md from the catalog, so a memo can be
+# added from the GitHub website without running the script locally.
 'on':
   push:
     branches:
@@ -14,13 +16,37 @@ concurrency:
   group: ${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  index:
+    name: Regenerate the memo index
+    if: github.event_name == 'push' && github.ref == 'refs/heads/rail-wvu-edu'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Commit memos/README.md if the catalog changed it
+      run: |
+        python3 scripts/build_memo_index.py
+        if git diff --quiet -- memos/README.md; then
+          echo "The memo index is current."
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "Regenerate the memo index" -- memos/README.md
+        git push origin HEAD:rail-wvu-edu
   build:
     name: Validate memos
+    needs: index
+    if: ${{ !failure() && !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
     - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
+        # On a push, check the branch tip, which includes a regenerated index.
+        ref: ${{ github.ref }}
         persist-credentials: false
     - name: Check the memo index and download preservation
       run: |
