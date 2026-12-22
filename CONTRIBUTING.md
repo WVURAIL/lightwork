@@ -40,7 +40,7 @@ and checks the site. Its result appears next to the commit on GitHub.
 
 ## Checking a change locally
 
-Run these from the repository root with Python 3, Ruby 3.3 and Bundler with the
+Run these from the repository root with Python 3, Ruby 3.4 and Bundler with the
 locked dependencies installed:
 
 ~~~sh
