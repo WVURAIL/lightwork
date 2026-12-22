@@ -4,21 +4,20 @@ Read [Memo 000](memos/memo-000-r3.pdf) for the scope of the series.
 Keep the assigned memo number, authors and revision history. Give a revised PDF
 a new filename and keep existing downloads available at their original paths.
 
-LightWork has two copies, one per branch. Add a new memo to both.
+LightWork has two copies, each in its own repository. Add a new memo to both.
 
-- **`main`** is the original site at [wvurail.org/lightwork](https://wvurail.org/lightwork/).
+- **[lightwork](https://github.com/WVURAIL/lightwork)** is the original site at [wvurail.org/lightwork](https://wvurail.org/lightwork/).
   Add the PDF to `memos/` and a numbered line to `README.md`. Use a
   relative link such as `memos/LightWorkMemo038-r1.pdf`, not one starting with `/`.
-- **`rail-wvu-edu`** (this branch) is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
+- **lightwork-memos** (this repository) is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
   Follow the steps below.
 
-## Adding a memo to this branch
+## Adding a memo here
 
 This can all be done on the GitHub website.
 
-1. Choose the `rail-wvu-edu` branch, open [memos](memos/), and use
-   **Add file > Upload files** to add the PDF. The same file name as on `main`
-   is fine.
+1. Open [memos](memos/) and use **Add file > Upload files** to add the PDF. The
+   same file name as in `lightwork` is fine.
 2. Open [the catalog](_data/memos.yml), select the pencil icon, and add an
    entry at the end. Copy a nearby entry and change its fields:
 
@@ -53,8 +52,8 @@ python3 scripts/check_site.py --site _site --baseurl /lightwork
 
 ## Publishing
 
-The [lab website](https://github.com/WVURAIL/rail.wvu.github.io) builds the tip of this
-branch once a day, at 09:17 UTC, and copies it to rail.wvu.edu/lightwork with
+The [lab website](https://github.com/WVURAIL/rail.wvu.github.io) builds this
+repository once a day, at 09:17 UTC, and copies it to rail.wvu.edu/lightwork with
 current downloads and any older names cited by the site or its PDFs. A new memo
 appears there within a day. If a check fails, rail.wvu.edu keeps the previous
-version. GitHub Pages publishes `main` to wvurail.org/lightwork directly.
+version. GitHub Pages publishes `lightwork` to wvurail.org/lightwork directly.
