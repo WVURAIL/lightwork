@@ -1,14 +1,14 @@
 # Contributing to LightWork
 
-LightWork has two copies, one per branch. Add a new memo to both.
+LightWork has two copies, each in its own repository. Add a new memo to both.
 
-- **`main`** (this branch) is the original site at [wvurail.org/lightwork](https://wvurail.org/lightwork/).
+- **lightwork** (this repository) is the original site at [wvurail.org/lightwork](https://wvurail.org/lightwork/).
   GitHub Pages builds it with the Minimal theme, and `README.md` is its front page.
   Add the PDF to `memos/` and a numbered line to `README.md`. Use a relative link
   such as `memos/LightWorkMemo038-r1.pdf`, not one starting with `/`.
-- **`rail-wvu-edu`** is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/),
-  with its own layout and memo catalog. Its
-  [contribution guide](https://github.com/WVURAIL/lightwork/blob/rail-wvu-edu/CONTRIBUTING.md)
+- **[lightwork-memos](https://github.com/WVURAIL/lightwork-memos)** is the copy at
+  [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/), with its own layout and
+  memo catalog. Its [contribution guide](https://github.com/WVURAIL/lightwork-memos/blob/main/CONTRIBUTING.md)
   gives the steps.
 
 Read [Memo 000](../memos/LightWorkMemo000-r3.pdf) for the scope of the series.
