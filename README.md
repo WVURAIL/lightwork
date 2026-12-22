@@ -16,10 +16,11 @@ superseded guides and announced memos. For a first build, start with the
 - [Milky Way worksheet](worksheets/milky-way-viewpoints.pdf) and [teaching slides](presentations/milky-way-students-and-teachers-r5.pptx)
 - [Videos](https://rail.wvu.edu/lightwork/#videos) and [DSPIRA lessons](https://rail.wvu.edu/dspira/start/)
 
-This branch, `rail-wvu-edu`, is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
-The [lab website](https://github.com/WVURAIL/rail.wvu.github.io) builds it from a pinned commit.
-The `main` branch is the [original site](https://wvurail.org/lightwork/), with the original
-index and file names, for readers following earlier citations.
+This repository is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
+The [lab website](https://github.com/WVURAIL/rail.wvu.github.io) builds it once a day.
+The [lightwork](https://github.com/WVURAIL/lightwork) repository is the
+[original site](https://wvurail.org/lightwork/), with the original index and file names,
+for readers following earlier citations.
 
 ## Contributing
 
