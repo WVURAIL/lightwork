@@ -1,15 +1,14 @@
 name: Validate memos
-# WVURAIL/rail.wvu.github.io builds main into rail.wvu.edu/lightwork/ once a day.
-# The original site at wvurail.org/lightwork/ is in the WVURAIL/lightwork repository.
-# A push to main regenerates memos/README.md from the catalog, so a memo can be
+# WVURAIL/rail.wvu.github.io builds this branch, lightwork-memos, into rail.wvu.edu/lightwork/
+# once a day. The main branch is the original site at wvurail.org/lightwork/.
+# A push to lightwork-memos regenerates memos/README.md from the catalog, so a memo can be
 # added from the GitHub website without running the script locally.
 'on':
   push:
     branches:
-    - main
+    - lightwork-memos
     - review/**
   pull_request: null
-  workflow_dispatch: null
 permissions:
   contents: read
 concurrency:
@@ -18,7 +17,7 @@ concurrency:
 jobs:
   index:
     name: Regenerate the memo index
-    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.event_name == 'push' && github.ref == 'refs/heads/lightwork-memos'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
@@ -35,7 +34,7 @@ jobs:
         git config user.name "github-actions[bot]"
         git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
         git commit -m "Regenerate the memo index" -- memos/README.md
-        git push origin HEAD:main
+        git push origin HEAD:lightwork-memos
   build:
     name: Validate memos
     needs: index

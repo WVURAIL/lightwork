@@ -12,14 +12,14 @@ superseded guides and announced memos. For a first build, start with the
 ## Resources
 
 - [Elevation axis](templates/elevation-axis/elevation-axis.pdf) and [elevation mount](templates/elevation-mount/elevation-mount-r2.pdf) templates
-- [Observing programs](https://github.com/WVURAIL/gr-rail/tree/main/examples/nsf) used in Memos 20, 23, 28 and 32
+- [Observing programs](https://github.com/WVURAIL/gr-radio_astro/tree/gr-rail/examples/nsf) used in Memos 20, 23, 28 and 32
 - [Reference files](reference/): Raspberry Pi notes, clock settings for several telescopes, and two older scripts
 - [Milky Way worksheet](worksheets/milky-way-viewpoints.pdf) and [teaching slides](presentations/milky-way-students-and-teachers-r5.pptx)
 - [Videos](https://rail.wvu.edu/lightwork/#videos) and [DSPIRA lessons](https://rail.wvu.edu/dspira/start/)
 
-This repository is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
+This branch is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
 The [lab website](https://github.com/WVURAIL/rail.wvu.github.io) builds it once a day.
-The [lightwork](https://github.com/WVURAIL/lightwork) repository is the
+The [main branch](https://github.com/WVURAIL/lightwork) is the
 [original site](https://wvurail.org/lightwork/), with the original index and file names,
 for readers following earlier citations.
 
