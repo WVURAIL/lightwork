@@ -12,8 +12,8 @@ superseded guides and announced memos. For a first build, start with the
 ## Resources
 
 - [Elevation axis](templates/elevation-axis/elevation-axis.pdf) and [elevation mount](templates/elevation-mount/elevation-mount-r2.pdf) templates
-- [Observing programs](https://github.com/WVURAIL/lightwork-software) used in Memos 20, 23, 28 and 32
-- [Raspberry Pi notes and utilities](reference/computers/)
+- [Observing programs](https://github.com/WVURAIL/gr-rail/tree/main/examples/nsf) used in Memos 20, 23, 28 and 32
+- [Reference files](reference/): Raspberry Pi notes, clock settings for several telescopes, and two older scripts
 - [Milky Way worksheet](worksheets/milky-way-viewpoints.pdf) and [teaching slides](presentations/milky-way-students-and-teachers-r5.pptx)
 - [Videos](https://rail.wvu.edu/lightwork/#videos) and [DSPIRA lessons](https://rail.wvu.edu/dspira/start/)
 
