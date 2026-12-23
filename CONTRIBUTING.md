@@ -19,6 +19,7 @@ This can all be done on the GitHub website. Check that the branch menu shows
 
 1. Open [memos](memos/) and use **Add file > Upload files** to add the PDF. The
    same file name as on `main` is fine.
+   The check of this upload fails until step 2 is done. That is expected.
 2. Open [the catalog](_data/memos.yml), select the pencil icon, and add an
    entry at the end. Copy a nearby entry and change its fields:
 
