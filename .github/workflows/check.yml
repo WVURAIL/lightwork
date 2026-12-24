@@ -1,0 +1,65 @@
+name: Validate memos
+# WVURAIL/rail.wvu.github.io builds this branch, new-site, into rail.wvu.edu/lightwork/
+# once a day. The main branch is the original site at wvurail.org/lightwork/.
+# A push to new-site regenerates memos/README.md from the catalog, so a memo can be
+# added from the GitHub website without running the script locally.
+'on':
+  push:
+    branches:
+    - new-site
+  pull_request: null
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  index:
+    name: Regenerate the memo index
+    if: github.event_name == 'push' && github.ref == 'refs/heads/new-site'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: write
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+    - name: Commit memos/README.md if the catalog changed it
+      run: |
+        python3 scripts/build_memo_index.py
+        if git diff --quiet -- memos/README.md; then
+          echo "The memo index is current."
+          exit 0
+        fi
+        git config user.name "github-actions[bot]"
+        git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+        git commit -m "Regenerate the memo index" -- memos/README.md
+        git push origin HEAD:new-site
+  build:
+    name: Validate memos
+    needs: index
+    if: ${{ !failure() && !cancelled() }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        # On a push, check the branch tip, which includes a regenerated index.
+        ref: ${{ github.ref }}
+        persist-credentials: false
+    - name: Check the memo index
+      run: |
+        python3 scripts/build_memo_index.py --check
+        python3 -m unittest discover -s tests
+    - uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1
+      with:
+        ruby-version: '3.4'
+        bundler-cache: true
+    - name: Build with locked dependencies
+      run: |
+        bundle exec jekyll build --trace --baseurl /lightwork
+      env:
+        JEKYLL_ENV: production
+    - name: Add the earlier file names and check the site
+      run: |
+        python3 scripts/publish_assets.py --site _site
+        python3 scripts/check_site.py --site _site --baseurl '/lightwork'
