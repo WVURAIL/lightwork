@@ -9,13 +9,13 @@ LightWork has two copies, on two branches of this repository. Add a new memo to 
 - **[main](https://github.com/WVURAIL/lightwork)** is the original site at [wvurail.org/lightwork](https://wvurail.org/lightwork/).
   Add the PDF to `memos/` and a numbered line to `README.md`. Use a
   relative link such as `memos/LightWorkMemo038-r1.pdf`, not one starting with `/`.
-- **[lightwork-memos](https://github.com/WVURAIL/lightwork/tree/lightwork-memos)** (this branch) is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
+- **[new-site](https://github.com/WVURAIL/lightwork/tree/new-site)** (this branch) is the copy at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/).
   Follow the steps below.
 
 ## Adding a memo here
 
 This can all be done on the GitHub website. Check that the branch menu shows
-`lightwork-memos`, not `main`.
+`new-site`, not `main`.
 
 1. Open [memos](memos/) and use **Add file > Upload files** to add the PDF. The
    same file name as on `main` is fine.

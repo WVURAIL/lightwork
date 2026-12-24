@@ -273,13 +273,13 @@
     {
       "file": "memos/memo-029-r2.pdf",
       "original_sha256": "2019f66689e2171444f033c5678d52e8747a4b6662671f667ac5289b87efeccf",
-      "updated_sha256": "d567f37068320f115d3c3875cc593e71b3bb942490e75990f0a4bf3b5d3546d4",
+      "updated_sha256": "4aa84a204524e58e25c22b6e7c1c2d0bf47c46ee02ceba0bd526cc8d2ae49888",
       "changes": [
         {
           "page": 4,
           "annotation_xref": 81,
           "old_url": "https://github.com/WVURAIL/gr-radio_astro/blob/master/examples/spectrometer_w_cal.grc",
-          "new_url": "https://github.com/WVURAIL/gr-radio_astro/blob/gr-rail/examples/dspira/spectrometry/calibrated-spectrometer.grc",
+          "new_url": "https://github.com/WVURAIL/gr-radio_astro/blob/new-site/examples/dspira/spectrometry/calibrated-spectrometer.grc",
           "mapping_type": "maintained_software_successor",
           "evidence": "Memo029 page4 cites the calibrated spectrometer generally. Maintained application is in gr-rail, which replaced dspira-software in December 2026. It differs from the historical graph even after normalizing newlines (64 rather than63 blocks), so current GNU Radio requirements apply. Original pinned source retained only as provenance."
         }
