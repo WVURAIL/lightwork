@@ -18,16 +18,16 @@ memos/README.md from the same file, so the index on github.com matches the site.
 
 <div class="page-head">
   <div class="container">
-    <p class="eyebrow">WVU RAIL · DSPIRA resources</p>
-    <h1 id="lightwork-memo-series">LightWork technical guides</h1>
-    <p class="lead">Build, test, and use a radio telescope. Start with a recommended guide or find a memo by topic.</p>
-    <p>For a classroom sequence, use <a href="https://rail.wvu.edu/dspira/start/">DSPIRA lessons</a>. These memos provide additional technical references and alternative designs.</p>
+    <p class="eyebrow">WVU RAIL</p>
+    <h1 id="lightwork-memo-series">LightWork memos</h1>
+    <p class="lead">For telescope builders. Numbered memos by Glen Langston and others on radio telescopes they built and tested.</p>
+    <p>Building your first telescope? <a href="https://rail.wvu.edu/dspira/start/">Build a telescope</a> goes through one design step by step, for classes, clubs and hobbyists. The memos describe other designs, such as the cone horn. Some memos use Glen Langston's observing programs, which are in the <a href="https://rail.wvu.edu/dspira/software/">telescope software</a>.</p>
     <a href="#memos">Browse by topic</a> · <a href="#archive">Find a memo number</a>
   </div>
 </div>
 <div class="section" id="start">
   <div class="container">
-    <h2>Recommended starting points</h2>
+    <h2>Recommended memos</h2>
     <ul class="card-grid">
       {%- for m in memos -%}{%- if m.featured -%}
       <li class="card">
@@ -38,7 +38,7 @@ memos/README.md from the same file, so the index on github.com matches the site.
       </li>
       {%- endif -%}{%- endfor -%}
     </ul>
-    <p>Choose one telescope design before buying parts. Memo 035 covers the cone horn; Memo 036 covers its matching base.</p>
+    <p class="after-cards">Choose one telescope design before buying parts. Memo 035 covers the cone horn; Memo 036 covers its matching base.</p>
   </div>
 </div>
 <div class="section section--tint" id="memos">
@@ -99,7 +99,7 @@ memos/README.md from the same file, so the index on github.com matches the site.
                   {%- if m.status == 'draft' %}<span class="tag tag--draft">Under construction</span>{% endif -%}
                   {%- if m.status == 'superseded' %}<span class="tag tag--superseded">Superseded</span>{% endif -%}
                   {%- if m.status == 'announced' %}<span class="tag tag--announced">Announced</span>{% endif -%}
-                  {%- if m.featured %}<span class="tag tag--featured">Start here</span>{% endif -%}
+                  {%- if m.featured %}<span class="tag tag--featured">Recommended</span>{% endif -%}
                </h3>
                {%- if m.note %}<p class="memo__note">{{ m.note }}</p>{% endif %}
                {%- if m.author or m.date or m.supersedes or m.superseded_by %}
@@ -204,7 +204,7 @@ memos/README.md from the same file, so the index on github.com matches the site.
     <p>LightWork shares practical work on citizen radio astronomy. Its name reflects radio light and collaboration: many hands make LightWork.</p>
     <p>For older citations, see the <a href="https://wvurail.org/lightwork/">original LightWork site</a>, which keeps the original index and file names.</p>
     <p>The archive contains {{ published }} published memos, numbered through {{ last.number }}.</p>
-    <p><a href="{{ '/memos/memo-000-r3.pdf' | relative_url }}">Memo 000 explains how to contribute (view PDF)</a>.</p>
+    <p><a href="{{ '/memos/memo-000-r3.pdf' | relative_url }}">Memo 000 explains how to contribute (view PDF)</a>. To add a memo, follow the <a href="https://github.com/WVURAIL/lightwork/blob/new-site/CONTRIBUTING.md">contribution guide</a> or email <a href="mailto:rail@wvu.edu">rail@wvu.edu</a>.</p>
   </details>
 </div></div>
 <script>

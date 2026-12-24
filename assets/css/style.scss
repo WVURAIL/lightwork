@@ -284,9 +284,10 @@ main { min-height: 60vh; }
 }
 .card:hover { border-color: var(--line-2); box-shadow: var(--shadow); }
 .card h3 { margin: 0; font-family: var(--font-sans); font-size: 1.02rem; font-weight: 600; line-height: 1.35; }
-.card h3 a { text-decoration: none; display: inline-flex; align-items: baseline; gap: 0.45rem; }
+.card h3 a { text-decoration: none; }
 .card h3 a:hover { color: var(--gold-ink); }
 .card p { margin: 0; font-size: 0.93rem; color: var(--text-2); }
+.after-cards { margin-top: 1.5rem; }
 
 .template-grid {
    display: grid;

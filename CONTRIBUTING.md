@@ -18,8 +18,8 @@ The original site stays open until July 2028, so add the memo to `main` too. If 
 This can all be done on the GitHub website. Check that the branch menu shows
 `new-site`, not `main`.
 
-1. Open [memos](memos/) and use **Add file > Upload files** to add the PDF. The
-   same file name as on `main` is fine.
+1. Open [memos](memos/) and use **Add file > Upload files** to add the PDF. Use
+   the same file name on both branches.
    The check of this upload fails until step 2 is done. That is expected.
 2. Open [the catalog](_data/memos.yml), select the pencil icon, and add an
    entry at the end. Copy a nearby entry and change its fields:
@@ -39,6 +39,14 @@ This can all be done on the GitHub website. Check that the branch menu shows
 
 A GitHub Actions run then regenerates the [numbered index](memos/README.md)
 and checks the site. Its result appears next to the commit on GitHub.
+
+## Revising a memo here
+
+1. Upload the new PDF to [memos](memos/) under a new name, for example `memo-035-r7.pdf`.
+   Leave the earlier PDF there, so that links to it keep working.
+2. In [the catalog](_data/memos.yml), change the memo's `file:` line to the new name.
+
+On `main`, upload the same PDF and change the link in `README.md`.
 
 ## Checking a change locally
 

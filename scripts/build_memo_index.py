@@ -55,8 +55,12 @@ def validate(memos):
             if not path.is_file() or path.parent != ROOT / "memos":
                 raise ValueError(f"Missing current memo: {path}")
             paths.add(path)
-    if paths != set((ROOT / "memos").glob("*.pdf")):
-        raise ValueError("The catalog and current memo PDFs disagree")
+    numbers = {memo["number"] for memo in memos if memo.get("file")}
+    for path in sorted((ROOT / "memos").glob("*.pdf")):
+        # An earlier revision of a listed memo stays, so that links to it keep working.
+        number = re.search(r"memo-?0*(\d+)", path.name, re.IGNORECASE)
+        if path not in paths and not (number and int(number[1]) in numbers):
+            raise ValueError(f"{path.name} is not in the catalog")
 
 
 def render(memos):
