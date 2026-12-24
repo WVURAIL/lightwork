@@ -4,7 +4,8 @@ Read [Memo 000](memos/memo-000-r3.pdf) for the scope of the series.
 Keep the assigned memo number, authors and revision history. Give a revised PDF
 a new filename and keep existing downloads available at their original paths.
 
-LightWork has two copies, on two branches of this repository. Add a new memo to both.
+LightWork has two copies, on two branches of this repository. Add a new memo to `new-site` first, because rail.wvu.edu shows that copy.
+The original site stays open until July 2028, so add the memo to `main` too. If this takes too long, email the PDF to [rail@wvu.edu](mailto:rail@wvu.edu).
 
 - **[main](https://github.com/WVURAIL/lightwork)** is the original site at [wvurail.org/lightwork](https://wvurail.org/lightwork/).
   Add the PDF to `memos/` and a numbered line to `README.md`. Use a

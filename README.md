@@ -45,7 +45,7 @@ The lab's telescope projects are in eight repositories, one for each purpose:
 - **`new-site`**, this branch, is the site at [rail.wvu.edu/lightwork](https://rail.wvu.edu/lightwork/). The [lab website](https://github.com/WVURAIL/rail.wvu.github.io) builds it once a day.
 - **`main`** is the [original site](https://wvurail.org/lightwork/), with the original index and file names, for readers following earlier citations.
 
-Add a new memo to both.
+Add a new memo here first; this is the copy that rail.wvu.edu shows. Until the original site closes in July 2028, add it to `main` too.
 
 ## Contributing
 
