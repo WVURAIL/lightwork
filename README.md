@@ -59,7 +59,7 @@ We've added a few videos that illustrate parts of the memos.
 <br>
 
 # Elevation Axis Template <a href="notes/ElAxisCm.pdf"> <img src="notes/ElAxisCm.png" width=200 alt="Elevation Axis Template" align="right"></a>
-The <a href="notes"> notes directory </a> contains some hints for Raspberry Pi computers and a template for building your horn telescope elevation axis. The telescope base includes a protractor for setting the angle of observations easily.   The side of the base is more easily constructed by taping the elevation template to the board to be cut.   Then drill holes through the marked locations.  
+The <a href="https://github.com/WVURAIL/lightwork/tree/master/notes"> notes directory </a> contains some hints for Raspberry Pi computers and a template for building your horn telescope elevation axis. The telescope base includes a protractor for setting the angle of observations easily.   The side of the base is more easily constructed by taping the elevation template to the board to be cut.   Then drill holes through the marked locations.  
 
 # Elevation Mount Template <a href="notes/ElMountTemplate-r2.pdf"> <img src="notes/ElMountTemplate-r2.png" width=200 alt="Elevation Mount Template" align="right"></a>
 The cone-horn radio telescope design includes a wooden elevation mount.  The mount is made from four wooden parts.  The front and back are cut from a 10-inch wide 8-inch tall board, 0.75-inches thick. 
