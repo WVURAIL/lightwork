@@ -1,0 +1,50 @@
+[
+ {
+  "number": 4,
+  "title": "Point to gr-rail for the observing programs",
+  "state": "merged",
+  "author": "djgormley",
+  "created": "2026-12-23T06:21:16Z",
+  "closed": "2026-12-23T06:22:55Z",
+  "head": "78cf1bbf5d43ddbb5cda185568b3381ffe7c11d0",
+  "branch": "gr-rail",
+  "merge_commit": "f46af8ae8b979d46c3fc5fae12965c63087fa809",
+  "text": "Glen Langston's programs are now in [gr-rail](https://github.com/WVURAIL/gr-rail/tree/main/examples/nsf). His Raspberry Pi and post-processing scripts are kept here."
+ },
+ {
+  "number": 3,
+  "title": "Link Glen Langston's observing programs",
+  "state": "merged",
+  "author": "djgormley",
+  "created": "2026-12-23T03:40:47Z",
+  "closed": "2026-12-23T03:42:03Z",
+  "head": "fb551c16bec2210da21048c118889a48c2a01a79",
+  "branch": "software-link",
+  "merge_commit": "152f4657359c974b57e4b4d15074452219ec1cce",
+  "text": "Four memos use these programs. The front page and README now link to them in [lightwork-software](https://github.com/WVURAIL/lightwork-software)."
+ },
+ {
+  "number": 2,
+  "title": "Link this repository in the footer",
+  "state": "merged",
+  "author": "djgormley",
+  "created": "2026-12-23T01:23:23Z",
+  "closed": "2026-12-23T01:23:54Z",
+  "head": "4714e0270db8ff61090fb6948fe3329f2fecd3b3",
+  "branch": "footer-link",
+  "merge_commit": "38d322d23a867a8784232c2c05bc27b2e5d278e9",
+  "text": "The GitHub link at the bottom of the page still opened the old repository.\n"
+ },
+ {
+  "number": 1,
+  "title": "Point the guides and checks at this repository",
+  "state": "merged",
+  "author": "djgormley",
+  "created": "2026-12-22T23:20:13Z",
+  "closed": "2026-12-22T23:21:55Z",
+  "head": "8855ba8acc1f9cfa65e75b17641dc47ceb7dff02",
+  "branch": "own-repository",
+  "merge_commit": "9b62ceb04a18f0d23ab110985a6b97622b02e727",
+  "text": "This was a branch of `lightwork`, and the guides and checks still said so. They now point here: the workflow runs on `main`, the contribution guide names both repositories, and the front page links the template folder in this one. Dependabot's settings come along too.\n"
+ }
+]
