@@ -56,6 +56,10 @@ Method 2: Console Text (Python)
 
     odroid@odroid:~$ sudo apt-get install python-gps
 
+    (On Ubuntu 20.04 or newer, install python3-gps instead. The program below is for
+    Python 2. The Python 3 version is at
+    https://rail.wvu.edu/lightwork/reference/computers/gps-setup.txt)
+
 testgps.py
 
     import gps
